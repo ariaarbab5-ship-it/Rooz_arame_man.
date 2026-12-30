@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>روزِ آرام من</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffefa;--ink:#26332e;--muted:#68766f;--accent:#668575;--line:#e4e7df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+main{max-width:620px;margin:auto;padding:22px 16px 42px}
+header{padding:18px 4px 12px}h1{font-size:27px;margin:0 0 4px}p{margin:6px 0}.sub{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #29372b08}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.date{font-size:13px;color:var(--muted)}
+.progress{height:9px;background:#e9eee8;border-radius:20px;overflow:hidden;margin:12px 0 5px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.task{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--accent);margin-top:5px;flex-shrink:0}
+.task strong{display:block}.task small{color:var(--muted);display:block;font-size:12px}
+.done strong{text-decoration:line-through;color:#829087}
+h2{font-size:17px;margin:0 0 8px}
+button{border:0;border-radius:12px;padding:10px 14px;background:var(--accent);color:white;font:inherit;cursor:pointer}
+button.secondary{background:#e9eee8;color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+textarea{width:100%;min-height:75px;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:white}
+.note{background:#f0f4ef;border-radius:12px;padding:12px;font-size:13px;color:#43534a}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+</style>
+</head>
+<body><main>
+<header><div class="date" id="today"></div><h1>روزِ آرام من 🌱</h1><p class="sub">قرار نیست عالی باشی؛ فقط یک قدم کوچک کافی است.</p></header>
+<section class="card">
+ <div class="top"><strong>پیشرفت امروز</strong><span id="count" class="date">۰ از ۵</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="date">هر کاری که انجام دادی تیک بزن؛ لازم نیست همه‌چیز بی‌نقص باشد.</div>
+</section>
+<section class="card"><h2>برنامه‌ی ساده‌ی امروز</h2>
+ <label class="task"><input type="checkbox" data-task="1"><span><strong>☀️ شروع نرم روز</strong><small>آب بخور، پرده را کنار بزن و صورتت را بشوی. حدود ۳ دقیقه.</small></span></label>
+ <label class="task"><input type="checkbox" data-task="2"><span><strong>📚 زبان — حداقل ۱۵ دقیقه</strong><small>۵ دقیقه مرور + ۵ دقیقه شنیدن + ۵ دقیقه خواندن یا تمرین. اگر سخت بود، فقط ۲ دقیقه شروع کن.</small></span></label>
+ <label class="task"><input type="checkbox" data-task="3"><span><strong>💪 حرکت ملایم</strong><small>هدف پیشنهادی: ۱۰ شنا، ۱۰ درازونشست و مجموعاً ۱ دقیقه پلانک. می‌توانی در چند نوبت تقسیمش کنی یا از مدل آسان‌تر حرکت‌ها استفاده کنی.</small></span></label>
+ <label class="task"><input type="checkbox" data-task="4"><span><strong>🙏 شکرگزاری</strong><small>فقط یک چیز کوچک بنویس که امروز بابتش قدردانی می‌کنی.</small></span></label>
+ <label class="task"><input type="checkbox" data-task="5"><span><strong>🌙 پایان آرام</strong><small>وسایل فردا را آماده کن و چند دقیقه از صفحه‌نمایش فاصله بگیر.</small></span></label>
+</section>
+<section class="card"><h2>امروز بابت چه چیزی شکرگزارم؟</h2><textarea id="gratitude" placeholder="حتی یک چیز خیلی کوچک..."></textarea><div class="actions"><button id="save">ذخیره‌ی یادداشت</button><button class="secondary" id="reset">شروع روز تازه</button></div></section>
+<section class="card note"><strong>قانون روزهای سخت:</strong> نسخه‌ی کوچک هم حساب می‌شود. اگر انرژی نداری، ۲ دقیقه زبان، چند حرکت راحت یا فقط نوشتن یک کلمه کافی است. لازم نیست برای جبران، فردا به خودت فشار بیاوری. اگر حرکتی درد ایجاد کرد، متوقفش کن؛ کیفیت و راحتی مهم‌تر از عددهاست.</section>
+<footer>آرام و پیوسته؛ نه کامل و بی‌وقفه 💚</footer>
+</main>
+<script>
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const today=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+document.getElementById('today').textContent=today;
+const key='rooz-arame-man-'+new Date().toLocaleDateString('en-CA');
+const boxes=[...document.querySelectorAll('[data-task]')], note=document.getElementById('gratitude');
+function load(){let d={};try{d=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+boxes.forEach(b=>{b.checked=!!d[b.dataset.task];b.closest('.task').classList.toggle('done',b.checked)});
+note.value=d.note||'';update()}
+function update(){let n=boxes.filter(b=>b.checked).length;document.getElementById('count').textContent=fa(n)+' از ۵';document.getElementById('bar').style.width=(n/5*100)+'%'}
+function save(){let d={note:note.value};boxes.forEach(b=>d[b.dataset.task]=b.checked);localStorage.setItem(key,JSON.stringify(d));update()}
+boxes.forEach(b=>b.addEventListener('change',()=>{b.closest('.task').classList.toggle('done',b.checked);save()}));
+document.getElementById('save').onclick=()=>{save();alert('یادداشتت ذخیره شد 🌱')};
+document.getElementById('reset').onclick=()=>{if(confirm('تیک‌های امروز و یادداشت پاک شوند؟')){localStorage.removeItem(key);load()}};
+load();
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body></html>
